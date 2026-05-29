@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WEB KELAS VII.I</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(180deg,#5b21b6,#1e3a8a);
+color:white;
+min-height:100vh;
+padding:20px;
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+.header{
+text-align:center;
+margin-bottom:25px;
+}
+
+.header h1{
+font-size:60px;
+font-weight:800;
+}
+
+.header p{
+font-size:30px;
+font-weight:600;
+}
+
+/* BANNER */
+
+.banner{
+width:100%;
+height:220px;
+border-radius:30px;
+overflow:hidden;
+position:relative;
+margin-bottom:25px;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+.banner img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.banner-text{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.35);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.banner-text h2{
+font-size:50px;
+font-weight:800;
+}
+
+.banner-text p{
+font-size:18px;
+letter-spacing:5px;
+}
+
+/* MENU */
+
+.menu-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-bottom:100px;
+}
+
+.menu{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:30px;
+padding:25px;
+backdrop-filter:blur(10px);
+transition:0.3s;
+}
+
+.menu:hover{
+transform:translateY(-5px);
+}
+
+.menu i{
+font-size:35px;
+margin-bottom:15px;
+}
+
+.menu h3{
+font-size:18px;
+margin-bottom:10px;
+}
+
+.menu a{
+color:#4de2ff;
+text-decoration:none;
+font-size:15px;
+font-weight:600;
+}
+
+/* TITLE */
+
+.title{
+text-align:center;
+font-size:40px;
+font-weight:800;
+margin-bottom:30px;
+}
+
+/* MEMBER */
+
+.member-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-bottom:100px;
+}
+
+.member{
+background:rgba(255,255,255,0.08);
+border-radius:25px;
+overflow:hidden;
+backdrop-filter:blur(10px);
+}
+
+.member img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.member-info{
+padding:15px;
+text-align:center;
+}
+
+.member-info h3{
+font-size:20px;
+}
+
+.member-info p{
+font-size:14px;
+color:#ddd;
+}
+
+/* WARNA PENGURUS */
+
+.ketua{
+border:3px solid gold;
+}
+
+.wakil{
+border:3px solid #00d9ff;
+}
+
+.sekretaris{
+border:3px solid #00ff88;
+}
+
+.bendahara{
+border:3px solid #ff66c4;
+}
+
+/* AI */
+
+.ai-box{
+background:rgba(255,255,255,0.08);
+padding:20px;
+border-radius:25px;
+margin-bottom:100px;
+}
+
+.chat-box{
+height:400px;
+overflow-y:auto;
+padding:10px;
+}
+
+.ai-msg,
+.user-msg{
+padding:14px;
+border-radius:15px;
+margin-bottom:15px;
+max-width:80%;
+font-size:15px;
+}
+
+.ai-msg{
+background:#273c75;
+}
+
+.user-msg{
+background:#29b6ff;
+margin-left:auto;
+}
+
+.input-area{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.input-area input{
+flex:1;
+padding:15px;
+border:none;
+border-radius:15px;
+outline:none;
+font-size:15px;
+}
+
+.input-area button{
+padding:15px 20px;
+border:none;
+border-radius:15px;
+background:#29b6ff;
+color:white;
+font-weight:700;
+cursor:pointer;
+}
+
+/* BUTTON */
+
+.page-btn{
+margin-top:20px;
+display:flex;
+justify-content:center;
+}
+
+.page-btn button{
+padding:12px 25px;
+border:none;
+border-radius:15px;
+background:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+}
+
+/* NAVBAR */
+
+.bottom-nav{
+position:fixed;
+bottom:15px;
+left:50%;
+transform:translateX(-50%);
+width:90%;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(15px);
+border-radius:50px;
+display:flex;
+justify-content:space-around;
+padding:14px 10px;
+z-index:999;
+}
+
+.bottom-nav a{
+color:white;
+text-decoration:none;
+text-align:center;
+font-size:12px;
+font-weight:500;
+}
+
+.bottom-nav i{
+display:block;
+font-size:20px;
+margin-bottom:3px;
+}
+
+@media(max-width:768px){
+
+.header h1{
+font-size:48px;
+}
+
+.header p{
+font-size:24px;
+}
+
+.banner-text h2{
+font-size:38px;
+}
+
+.title{
+font-size:34px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+
+<div id="homePage">
+
+<div class="header">
+<h1>WELCOME TO VII.I</h1>
+<p>WEB KELAS BUATAN KYYxBill</p>
+</div>
+
+<div class="banner">
+
+<img src="https://i.ibb.co.com/JRRPh9zz/IMG-20260528-WA0077.jpg" alt="IMG-20260528-WA0077" border="0"></a>>
+
+<div class="banner-text">
+<h2>WELCOME</h2>
+<p>EVERYONE</p>
+</div>
+
+</div>
+
+<div class="menu-grid">
+
+<div class="menu">
+<i class="fa-brands fa-instagram"></i>
+<h3>Instagram Kami</h3>
+<a href="https://instagram.com" target="_blank">
+Kunjungi →
+</a>
+</div>
+
+<div class="menu" onclick="openMember()">
+<i class="fa-solid fa-users"></i>
+<h3>Anggota Kelas</h3>
+<a href="#">Lihat →</a>
+</div>
+
+<div class="menu">
+<i class="fa-brands fa-tiktok"></i>
+<h3>Tiktok Kami</h3>
+<a href="https://tiktok.com" target="_blank">
+Kunjungi →
+</a>
+</div>
+
+<div class="menu" onclick="openAI()">
+<i class="fa-regular fa-paper-plane"></i>
+<h3>Pesan Anonim AI</h3>
+<a href="#">Mulai →</a>
+</div>
+
+<div class="menu" onclick="openWali()">
+<i class="fa-solid fa-chalkboard-user"></i>
+<h3>Wali Kelas</h3>
+<a href="#">Lihat →</a>
+</div>
+
+</div>
+
+</div>
+
+<!-- MEMBER PAGE -->
+
+<div id="memberPage" style="display:none;">
+
+<h1 class="title">14 ANGGOTA KELAS SBAR YA PUSING BUATNYA</h1>
+
+<div class="member-grid">
+
+<div class="member ketua">
+<img src="https://i.pravatar.cc/300?img=1">
+<div class="member-info">
+<h3>Akhtar</h3>
+<p>Ketua Kelas 👑</p>
+</div>
+</div>
+
+<div class="member wakil">
+<img src="https://i.pravatar.cc/300?img=2">
+<div class="member-info">
+<h3>Ammar</h3>
+<p>Wakil Ketua ⚡</p>
+</div>
+</div>
+
+<div class="member sekretaris">
+<img src="https://i.pravatar.cc/300?img=3">
+<div class="member-info">
+<h3>NoName</h3>
+<p>Sekretaris 📝</p>
+</div>
+</div>
+
+<div class="member bendahara">
+<img src="https://i.pravatar.cc/300?img=4">
+<div class="member-info">
+<h3>Dika</h3>
+<p>Bendahara 💰</p>
+</div>
+</div>
+
+<!-- SISANYA -->
+
+<div class="member">
+    <img src="https://i.pravatar.cc/300?img=6">
+    <div class="member-info">
+        <h3>Rizky</h3>
+        <p>Suami</p>
+    </div>
+</div>
+<div class="member"><img src="https://i.pravatar.cc/300?img=6"><div class="member-info"><h3>Nabila</h3><p>Istri</p></div></div>
+<div class="member"><img src="https://i.pravatar.cc/300?img=7"><div class="member-info"><h3>Ammar</h3><p>Anggota</p></div></div>
+<div class="member"><img src="https://i.pravatar.cc/300?img=8"><div class="member-info"><h3>Fahri</h3><p>Anggota</p></div></div>
+<div class="member"><img src="https://i.pravatar.cc/300?img=9"><div class="member-info"><h3>Salsa</h3><p>Anggota</p></div></div>
+<div class="member"><img src="https://i.pravatar.cc/300?img=10"><div class="member-info"><h3>Alvin</h3><p>Anggota</p></div></div>
+<div class="member"><img src="https://i.pravatar.cc/300?img=11"><div class="member-info"><h3>Putra</h3><p>Anggota</p></div></div>
+<div class="member"><img src="https://i.pravatar.cc/300?img=12"><div class="member-info"><h3>Nanda</h3><p>Anggota</p></div></div>
+<div class="member"><img src="https://i.pravatar.cc/300?img=13"><div class="member-info"><h3>Azka</h3><p>Anggota</p></div></div>
+<div class="member"><img src="https://i.pravatar.cc/300?img=14"><div class="member-info"><h3>Rina</h3><p>Anggota</p></div></div>
+
+</div>
+
+<div class="page-btn">
+<button onclick="backHome()">Back</button>
+</div>
+
+</div>
+
+<!-- AI PAGE -->
+
+<div id="aiPage" style="display:none;">
+
+<h1 class="title">AI Buatan Kyy</h1>
+
+<div class="ai-box">
+
+<div id="chatBox" class="chat-box">
+
+<div class="ai-msg">
+Halo 👋 aku AI kelas VII.I yang dirancang oleh KYYxBill
+</div>
+
+</div>
+
+<div class="input-area">
+
+<input type="text"
+id="userInput"
+placeholder="Tulis pesan anonim...">
+
+<button onclick="sendMessage()">
+Kirim
+</button>
+
+</div>
+
+<div class="page-btn">
+<button onclick="backHome()">
+Back
+</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- GALLERY -->
+
+<div id="galleryPage" style="display:none;">
+
+<h1 class="title">KENANGAN</h1>
+
+<div class="member-grid">
+
+<div class="member">
+<img src="https://i.ibb.co.com/k689dyQM/IMG-20260529-WA0034.jpg" alt="IMG-20260529-WA0034" border="0"></a>
+<div class="member-info">
+<h3>Juara Kelas</h3>
+<p>Kenangan bersama 🎉</p>
+</div>
+</div>
+
+<div class="member">
+<img src="https://i.ibb.co.com/qYpQXT0W/IMG-20260528-WA0076.jpg" alt="IMG-20260528-WA0076" border="0"></a>>
+<div class="member-info">
+<h3>Foto Bersama</h3>
+<p>Moment terbaik 📸</p>
+</div>
+</div>
+
+</div>
+
+<div class="page-btn">
+<button onclick="backHome()">Back</button>
+</div>
+
+</div>
+
+<!-- JADWAL -->
+
+<div id="jadwalPage" style="display:none;">
+
+<h1 class="title">JADWAL</h1>
+
+<div class="member">
+
+<img src="https://i.ibb.co.com/N2KxR9H2/IMG-20260430-WA0001-1.jpg" alt="IMG-20260430-WA0001-1" border="0"></a>">
+
+<div class="member-info">
+
+<h3>Jadwal Pelajaran</h3>
+
+<p>
+Senin - Matematika<br>
+Selasa - Bahasa Indonesia<br>
+Rabu - IPA<br>
+Kamis - Informatika<br>
+
+PESAN - INI BUATAN KYY GW BUAT 2 JAM YA ANJ EROR GW BENERIN #kyygntng
+</p>
+
+</div>
+
+</div>
+
+<div class="page-btn">
+<button onclick="backHome()">Back</button>
+</div>
+
+</div>
+
+<!-- WALI -->
+
+<div id="waliPage" style="display:none;">
+
+<h1 class="title">WALI KELAS</h1>
+
+<div class="member">
+
+<img src="https://i.ibb.co.com/9mfgdkhr/IMG-20260529-WA0032.jpg" alt="IMG-20260529-WA0032" border="0"></a>>
+
+<div class="member-info">
+<h3>Ibu Rina</h3>
+<p>Wali Kelas VII.I ✨</p>
+</div>
+
+</div>
+
+<div class="page-btn">
+<button onclick="backHome()">Back</button>
+</div>
+
+</div>
+
+<!-- NAVBAR -->
+
+<div class="bottom-nav">
+
+<a href="#" onclick="openGallery()">
+<i class="fa-regular fa-image"></i>
+Gallery
+</a>
+
+<a href="#" onclick="backHome()">
+<i class="fa-solid fa-house"></i>
+Home
+</a>
+
+<a href="#" onclick="openJadwal()">
+<i class="fa-regular fa-calendar"></i>
+Jadwal
+</a>
+
+</div>
+
+<script>
+
+let memoryChat = [];
+
+function hideAll(){
+
+document.getElementById("homePage").style.display="none";
+document.getElementById("memberPage").style.display="none";
+document.getElementById("aiPage").style.display="none";
+document.getElementById("galleryPage").style.display="none";
+document.getElementById("waliPage").style.display="none";
+document.getElementById("jadwalPage").style.display="none";
+
+}
+
+function openMember(){
+hideAll();
+document.getElementById("memberPage").style.display="block";
+}
+
+function openAI(){
+hideAll();
+document.getElementById("aiPage").style.display="block";
+}
+
+function openGallery(){
+hideAll();
+document.getElementById("galleryPage").style.display="block";
+}
+
+function openWali(){
+hideAll();
+document.getElementById("waliPage").style.display="block";
+}
+
+function openJadwal(){
+hideAll();
+document.getElementById("jadwalPage").style.display="block";
+}
+
+function backHome(){
+hideAll();
+document.getElementById("homePage").style.display="block";
+}
+
+function sendMessage(){
+
+let input = document.getElementById("userInput");
+let chatBox = document.getElementById("chatBox");
+
+if(input.value.trim() == ""){
+return;
+}
+
+let userText = input.value;
+
+memoryChat.push(userText);
+
+let userMsg = document.createElement("div");
+userMsg.className = "user-msg";
+userMsg.innerHTML = userText;
+
+chatBox.appendChild(userMsg);
+
+let aiMsg = document.createElement("div");
+aiMsg.className = "ai-msg";
+
+let text = userText.toLowerCase();
+
+if(text.includes("halo")){
+aiMsg.innerHTML = "Halo juga 👋";
+}
+else if(text.includes("nama")){
+aiMsg.innerHTML = "Aku AI anonim kelas VII.I 🤖";
+}
+else if(text.includes("kelas")){
+aiMsg.innerHTML = "VII.I paling solid 🔥";
+}
+else{
+aiMsg.innerHTML =
+"Kamu tadi bilang: '" + memoryChat[memoryChat.length-1] + "' 😄";
+}
+
+setTimeout(() => {
+
+chatBox.appendChild(aiMsg);
+chatBox.scrollTop = chatBox.scrollHeight;
+
+},500);
+
+input.value="";
+
+}
+
+</script>
+
+</body>
+</html>
